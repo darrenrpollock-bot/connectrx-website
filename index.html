@@ -14,17 +14,17 @@
   <meta property="og:title" content="ConnectRx | Competitive Intelligence for Medical Field Sales" />
   <meta property="og:description" content="ConnectRx builds purpose-built competitive intelligence tools for medical-device and clinical field sales teams. GekoPulse captures fast-moving field signals. GekoRx preserves long-term account memory." />
   <meta property="og:url" content="https://connectrx.com.au/" />
-  <meta property="og:image" content="https://connectrx.com.au/assets/brand/connectrx-wordmark-B-forest.svg" />
+  <meta property="og:image" content="https://connectrx.com.au/assets/brand/connectrx-wordmark-B-black.svg" />
   <meta property="og:locale" content="en_AU" />
 
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="ConnectRx | Competitive Intelligence for Medical Field Sales" />
   <meta name="twitter:description" content="ConnectRx builds purpose-built competitive intelligence tools for medical-device and clinical field sales teams. GekoPulse and GekoRx sit alongside your CRM." />
-  <meta name="twitter:image" content="https://connectrx.com.au/assets/brand/connectrx-wordmark-B-forest.svg" />
+  <meta name="twitter:image" content="https://connectrx.com.au/assets/brand/connectrx-wordmark-B-black.svg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <script type="application/ld+json">
   {
@@ -36,7 +36,7 @@
         "name": "ConnectRx Pty Ltd",
         "legalName": "ConnectRx Pty Ltd",
         "url": "https://connectrx.com.au/",
-        "logo": "https://connectrx.com.au/assets/brand/connectrx-wordmark-B-forest.svg",
+        "logo": "https://connectrx.com.au/assets/brand/connectrx-wordmark-B-black.svg",
         "description": "ConnectRx Pty Ltd builds purpose-built competitive intelligence tools for medical-device and clinical field sales teams in Australia.",
         "email": "hello@connectrx.com.au",
         "address": {
@@ -68,19 +68,22 @@
 
   <style>
     :root {
-      --forest: #1B4332;
-      --forest-deep: #143328;
-      --mist: #F8FAF9;
-      --mist-deep: #EEF2F0;
-      --ink: #161614;
-      --ink-mid: #3A3A36;
-      --ink-light: #6B6B64;
+      --navy: #0F172A;
+      --navy-hover: #1E293B;
+      --slate: #334155;
+      --slate-mid: #475569;
+      --warm: #FAF9F7;
+      --mist: #F8FAFC;
+      --ink: #0F172A;
+      --ink-mid: #334155;
+      --ink-light: #64748B;
       --carbon: #161614;
       --brass-dark: #896506;
-      --border: rgba(27, 67, 50, 0.12);
-      --border-strong: rgba(27, 67, 50, 0.22);
+      --gp-forest: #1B4332;
+      --border: rgba(15, 23, 42, 0.10);
+      --border-strong: rgba(15, 23, 42, 0.20);
       --white: #FFFFFF;
-      --font-head: 'Syne', sans-serif;
+      --font-head: 'Plus Jakarta Sans', sans-serif;
       --font-body: 'Source Sans 3', sans-serif;
       --radius: 14px;
       --max: 1120px;
@@ -91,9 +94,9 @@
     body {
       font-family: var(--font-body);
       background:
-        radial-gradient(ellipse 90% 55% at 8% -10%, rgba(27, 67, 50, 0.07), transparent 55%),
-        radial-gradient(ellipse 70% 45% at 100% 8%, rgba(137, 101, 6, 0.05), transparent 50%),
-        linear-gradient(180deg, var(--mist) 0%, #F3F6F4 42%, var(--mist) 100%);
+        radial-gradient(ellipse 90% 55% at 8% -10%, rgba(15, 23, 42, 0.05), transparent 55%),
+        radial-gradient(ellipse 70% 45% at 100% 8%, rgba(71, 85, 105, 0.06), transparent 50%),
+        linear-gradient(180deg, var(--warm) 0%, var(--mist) 48%, var(--warm) 100%);
       color: var(--ink);
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
@@ -102,7 +105,7 @@
     img { max-width: 100%; height: auto; display: block; }
     a { color: inherit; text-decoration: none; }
     :focus-visible {
-      outline: 2px solid var(--forest);
+      outline: 2px solid var(--navy);
       outline-offset: 3px;
     }
 
@@ -111,7 +114,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(248, 250, 249, 0.92);
+      background: rgba(250, 249, 247, 0.92);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
@@ -137,7 +140,7 @@
       color: var(--ink-mid);
       transition: color 0.2s ease;
     }
-    .nav-links > a:not(.btn):hover { color: var(--forest); }
+    .nav-links > a:not(.btn):hover { color: var(--navy); }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -154,18 +157,18 @@
       cursor: pointer;
     }
     .btn-primary {
-      background: var(--forest);
+      background: var(--navy);
       color: var(--white);
     }
-    .btn-primary:hover { background: var(--forest-deep); color: var(--white); }
+    .btn-primary:hover { background: var(--navy-hover); color: var(--white); }
     .btn-secondary {
       background: transparent;
-      color: var(--forest);
+      color: var(--navy);
       border-color: var(--border-strong);
     }
     .btn-secondary:hover {
-      border-color: var(--forest);
-      background: rgba(27, 67, 50, 0.04);
+      border-color: var(--navy);
+      background: rgba(15, 23, 42, 0.04);
     }
     .nav-cta {
       padding: 9px 16px;
@@ -188,7 +191,7 @@
       display: block;
       width: 18px;
       height: 2px;
-      background: var(--forest);
+      background: var(--navy);
       position: relative;
     }
     .nav-toggle span::before,
@@ -198,7 +201,7 @@
       left: 0;
       width: 18px;
       height: 2px;
-      background: var(--forest);
+      background: var(--navy);
     }
     .nav-toggle span::before { top: -6px; }
     .nav-toggle span::after { top: 6px; }
@@ -218,15 +221,15 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--forest);
+      color: var(--slate-mid);
       margin-bottom: 14px;
     }
     .section h2 {
       font-family: var(--font-head);
       font-size: clamp(28px, 4vw, 40px);
-      font-weight: 750;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.022em;
+      line-height: 1.22;
       color: var(--ink);
       margin-bottom: 16px;
       max-width: 18ch;
@@ -249,7 +252,7 @@
       inset: 8% auto auto -8%;
       width: min(48vw, 420px);
       height: min(48vw, 420px);
-      background: radial-gradient(circle, rgba(27, 67, 50, 0.10), transparent 68%);
+      background: radial-gradient(circle, rgba(15, 23, 42, 0.08), transparent 68%);
       pointer-events: none;
       animation: drift 12s ease-in-out infinite alternate;
     }
@@ -260,17 +263,17 @@
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--forest);
+      color: var(--slate-mid);
       margin-bottom: 22px;
       opacity: 0;
       animation: rise 0.7s ease forwards 0.05s;
     }
     .hero h1 {
-      font-family: var(--font-head);
-      font-size: clamp(32px, 5.2vw, 52px);
-      font-weight: 750;
-      letter-spacing: -0.035em;
-      line-height: 1.12;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(36px, 4.5vw, 48px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
       color: var(--ink);
       max-width: 18ch;
       margin-bottom: 22px;
@@ -278,8 +281,8 @@
       animation: rise 0.75s ease forwards 0.12s;
     }
     .hero-sub {
-      font-size: clamp(17px, 2.1vw, 20px);
-      line-height: 1.65;
+      font-size: clamp(16px, 1.8vw, 18px);
+      line-height: 1.625;
       color: var(--ink-mid);
       max-width: 58ch;
       margin-bottom: 32px;
@@ -306,13 +309,14 @@
     }
     .issue-item {
       padding: 8px 0 0;
-      border-top: 2px solid var(--forest);
+      border-top: 2px solid var(--navy);
     }
     .issue-item h3 {
       font-family: var(--font-head);
       font-size: 18px;
       font-weight: 700;
       letter-spacing: -0.02em;
+      line-height: 1.25;
       margin: 16px 0 10px;
       color: var(--ink);
     }
@@ -354,7 +358,7 @@
     }
     .product-card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 16px 36px rgba(27, 67, 50, 0.08);
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
     }
     .product-mark-slot {
       height: 40px;
@@ -377,7 +381,7 @@
       min-height: 2.8em;
       line-height: 1.35;
     }
-    .pillar-pulse { color: var(--forest); }
+    .pillar-pulse { color: var(--gp-forest); }
     .pillar-map { color: var(--brass-dark); }
     .product-card .product-copy {
       font-size: 15.5px;
@@ -396,13 +400,16 @@
     .product-link {
       font-size: 15px;
       font-weight: 700;
-      color: var(--forest);
+      color: var(--navy);
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
     .product-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .product-card.pulse .product-link { color: var(--gp-forest); }
+    .product-card.pulse .product-link:hover { color: var(--gp-forest); }
     .product-card.map .product-link { color: var(--carbon); }
+    .product-card.map .product-link:hover { color: var(--brass-dark); }
 
     /* Alongside + white paper */
     .alongside-grid {
@@ -416,7 +423,7 @@
     }
     .alongside-copy h2 { max-width: 14ch; }
     .wp-card {
-      background: var(--forest);
+      background: var(--navy);
       color: var(--white);
       border-radius: calc(var(--radius) + 2px);
       padding: 32px 30px;
@@ -434,7 +441,7 @@
       width: 180px;
       height: 180px;
       border-radius: 50%;
-      background: rgba(248, 250, 249, 0.08);
+      background: rgba(248, 250, 252, 0.08);
       pointer-events: none;
     }
     .wp-label {
@@ -443,33 +450,33 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: rgba(248, 250, 249, 0.72);
+      color: rgba(248, 250, 252, 0.72);
       margin-bottom: 16px;
     }
     .wp-card h3 {
       font-family: var(--font-head);
       font-size: clamp(22px, 2.6vw, 28px);
       font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.2;
+      letter-spacing: -0.022em;
+      line-height: 1.22;
       margin-bottom: 14px;
       max-width: 18ch;
     }
     .wp-byline {
       font-size: 14.5px;
-      color: rgba(248, 250, 249, 0.78);
+      color: rgba(248, 250, 252, 0.78);
       margin-bottom: 28px;
       flex: 1;
     }
     .wp-card .btn-secondary {
       align-self: flex-start;
       color: var(--white);
-      border-color: rgba(248, 250, 249, 0.35);
-      background: rgba(248, 250, 249, 0.08);
+      border-color: rgba(248, 250, 252, 0.35);
+      background: rgba(248, 250, 252, 0.08);
     }
     .wp-card .btn-secondary:hover {
-      background: rgba(248, 250, 249, 0.16);
-      border-color: rgba(248, 250, 249, 0.55);
+      background: rgba(248, 250, 252, 0.16);
+      border-color: rgba(248, 250, 252, 0.55);
       color: var(--white);
     }
 
@@ -492,15 +499,15 @@
       margin-bottom: 8px;
     }
     .contact-panel a {
-      color: var(--forest);
+      color: var(--navy);
       font-weight: 650;
     }
     .contact-panel a:hover { text-decoration: underline; text-underline-offset: 2px; }
 
     /* Footer */
     .site-footer {
-      background: var(--forest);
-      color: rgba(248, 250, 249, 0.82);
+      background: var(--navy);
+      color: rgba(248, 250, 252, 0.82);
       padding: 44px 0 28px;
     }
     .site-footer-inner {
@@ -513,12 +520,12 @@
     .footer-legal {
       font-size: 13.5px;
       line-height: 1.7;
-      color: rgba(248, 250, 249, 0.78);
+      color: rgba(248, 250, 252, 0.78);
       margin-bottom: 10px;
       max-width: 860px;
     }
     .footer-legal a {
-      color: rgba(248, 250, 249, 0.92);
+      color: rgba(248, 250, 252, 0.92);
       text-decoration: underline;
       text-underline-offset: 2px;
     }
@@ -528,7 +535,7 @@
       margin-bottom: 4px;
     }
     .footer-products a {
-      color: rgba(248, 250, 249, 0.92);
+      color: rgba(248, 250, 252, 0.92);
       font-weight: 550;
     }
     .footer-products a:hover { color: var(--white); text-decoration: underline; text-underline-offset: 2px; }
@@ -539,12 +546,12 @@
       align-items: center;
       margin-top: 20px;
       padding-top: 18px;
-      border-top: 1px solid rgba(248, 250, 249, 0.18);
+      border-top: 1px solid rgba(248, 250, 252, 0.18);
       font-size: 12.5px;
-      color: rgba(248, 250, 249, 0.65);
+      color: rgba(248, 250, 252, 0.65);
     }
     .footer-meta a {
-      color: rgba(248, 250, 249, 0.78);
+      color: rgba(248, 250, 252, 0.78);
     }
     .footer-meta a:hover { color: var(--white); }
 
@@ -580,13 +587,13 @@
         top: 72px;
         left: 0;
         right: 0;
-        background: var(--mist);
+        background: var(--warm);
         border-bottom: 1px solid var(--border);
         flex-direction: column;
         align-items: flex-start;
         gap: 0;
         padding: 8px 20px 18px;
-        box-shadow: 0 12px 24px rgba(22, 22, 20, 0.08);
+        box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
       }
       .nav-links.open { display: flex; }
       .nav-links > a:not(.btn) {
@@ -621,7 +628,7 @@
   <header class="site-header">
     <div class="site-header-inner">
       <a class="nav-logo" href="index.html" aria-label="ConnectRx home">
-        <img src="assets/brand/connectrx-wordmark-B-forest.svg" alt="ConnectRx" width="150" height="22" />
+        <img src="assets/brand/connectrx-wordmark-B-black.svg" alt="ConnectRx" width="150" height="22" />
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
         <span></span>
