@@ -56,6 +56,8 @@ for rel in [
     "assets/brand/connectrx-wordmark-B-forest.svg",
     "assets/brand/connectrx-wordmark-B-white.svg",
     "assets/brand/connectrx-wordmark-B-black.svg",
+    "assets/brand/gekopulse-horizontal-full-colour.svg",
+    "assets/brand/gekorx-horizontal-v2.svg",
     "privacy.html",
 ]:
     checked += 1
