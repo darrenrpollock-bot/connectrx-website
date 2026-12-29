@@ -371,6 +371,7 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 22px;
+      align-items: stretch;
     }
     .product-card {
       background: var(--white);
@@ -390,13 +391,14 @@
       height: 40px;
       display: flex;
       align-items: center;
+      justify-content: flex-start;
       margin-bottom: 18px;
     }
     .product-mark {
       height: 34px;
       width: auto;
+      display: block;
     }
-    .product-mark.rx { height: 30px; }
     .pillar-label {
       font-family: var(--font-head);
       font-size: 12px;
@@ -1012,7 +1014,7 @@
         <div class="product-grid">
           <article class="product-card pulse">
             <div class="product-mark-slot">
-              <img class="product-mark" src="assets/brand/gekopulse-horizontal-full-colour.svg" alt="GekoPulse" width="220" height="34" />
+              <img class="product-mark" src="assets/brand/gekopulse-horizontal-full-colour.svg" alt="GekoPulse" width="198" height="34" />
             </div>
             <p class="pillar-label pillar-pulse">Movement · Competitive Field Intelligence</p>
             <p class="product-copy">
@@ -1023,7 +1025,7 @@
 
           <article class="product-card map">
             <div class="product-mark-slot">
-              <img class="product-mark rx" src="assets/brand/gekorx-horizontal-full-colour.svg" alt="GekoRx" width="180" height="30" />
+              <img class="product-mark" src="assets/brand/gekorx-horizontal-v2.svg" alt="GekoRx" width="163" height="34" />
             </div>
             <p class="pillar-label pillar-map">Map · Competitive Account Intelligence</p>
             <p class="product-copy">
