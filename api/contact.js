@@ -9,12 +9,12 @@
  * - No database. The ConnectRx site has none, so the notification email IS the
  *   record. If the email cannot be sent, the visitor gets an error instead of a
  *   false "thanks".
- * - Env var names are namespaced CONNECTX_* with fallbacks to the GekoPulse names.
+ * - Env var names are namespaced CONNECTRX_* with fallbacks to the GekoPulse names.
  *
  * Env vars (none are set yet; see the PR description):
  *   RESEND_API_KEY                     Resend API key
- *   CONNECTX_FROM_EMAIL                sender on a Resend-verified domain (fallback FROM_EMAIL, default noreply@connectrx.com.au)
- *   CONNECTX_CONTACT_NOTIFY_EMAIL      inbox for enquiries (fallback DEMO_NOTIFY_EMAIL, default hello@connectrx.com.au)
+ *   CONNECTRX_FROM_EMAIL                sender on a Resend-verified domain (fallback FROM_EMAIL, default noreply@connectrx.com.au)
+ *   CONNECTRX_CONTACT_NOTIFY_EMAIL      inbox for enquiries (fallback DEMO_NOTIFY_EMAIL, default hello@connectrx.com.au)
  *   UPSTASH_REDIS_REST_URL / _TOKEN    distributed rate limit (KV_REST_API_URL / KV_REST_API_TOKEN also accepted)
  */
 
@@ -114,7 +114,7 @@ function parseBody(req) {
 }
 
 function notifyRecipients() {
-  const notify = process.env.CONNECTX_CONTACT_NOTIFY_EMAIL || process.env.DEMO_NOTIFY_EMAIL || 'hello@connectrx.com.au'
+  const notify = process.env.CONNECTRX_CONTACT_NOTIFY_EMAIL || process.env.DEMO_NOTIFY_EMAIL || 'hello@connectrx.com.au'
   return [...new Set([notify, DEMO_OWNER_EMAIL].filter(Boolean))]
 }
 
@@ -124,7 +124,7 @@ async function notifyViaResend(fields) {
     console.error('[connectrx-contact] RESEND_API_KEY not set; enquiry NOT delivered')
     return false
   }
-  const from = process.env.CONNECTX_FROM_EMAIL || process.env.FROM_EMAIL || 'noreply@connectrx.com.au'
+  const from = process.env.CONNECTRX_FROM_EMAIL || process.env.FROM_EMAIL || 'noreply@connectrx.com.au'
 
   const row = (label, value) =>
     value
