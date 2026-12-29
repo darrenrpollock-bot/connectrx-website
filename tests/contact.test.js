@@ -19,6 +19,8 @@ beforeEach(() => {
   delete process.env.VERCEL_ENV
   delete process.env.UPSTASH_REDIS_REST_URL
   delete process.env.UPSTASH_REDIS_REST_TOKEN
+  delete process.env.KV_REST_API_URL
+  delete process.env.KV_REST_API_TOKEN
   global.fetch = async (url, init) => { calls.push([url, init]); return { ok: true, status: 200, text: async () => '', json: async () => ({}) } }
 })
 async function post(body, ip = '1.2.3.4') {
@@ -89,4 +91,119 @@ test('production without Upstash fails closed with 503', async () => {
   const res = await post(valid())
   assert.equal(res.statusCode, 503)
   assert.equal(calls.length, 0)
+})
+
+
+function postHeaders(headers, body = valid(), socket) {
+  const res = mockRes()
+  return handler({ method: 'POST', headers, body, socket }, res).then(() => res)
+}
+
+test('client IP precedence: x-real-ip, x-vercel-forwarded-for, x-forwarded-for, socket', async () => {
+  process.env.RESEND_API_KEY = 'test'
+  // x-real-ip wins even when the other headers rotate.
+  for (let i = 0; i < 3; i++) {
+    const r = await postHeaders({ 'x-real-ip': '10.0.0.1', 'x-vercel-forwarded-for': '11.0.0.' + i, 'x-forwarded-for': '12.0.0.' + i })
+    assert.equal(r.statusCode, 200)
+  }
+  assert.equal((await postHeaders({ 'x-real-ip': '10.0.0.1', 'x-vercel-forwarded-for': '11.0.0.9', 'x-forwarded-for': '12.0.0.9' })).statusCode, 429)
+
+  // Without x-real-ip, the first x-vercel-forwarded-for entry is used.
+  for (let i = 0; i < 3; i++) {
+    const r = await postHeaders({ 'x-real-ip': '  ', 'x-vercel-forwarded-for': '11.1.1.1, 13.0.0.' + i, 'x-forwarded-for': '12.1.1.' + i })
+    assert.equal(r.statusCode, 200)
+  }
+  assert.equal((await postHeaders({ 'x-vercel-forwarded-for': '11.1.1.1', 'x-forwarded-for': '12.1.1.99' })).statusCode, 429)
+
+  // Then the first x-forwarded-for entry.
+  for (let i = 0; i < 3; i++) {
+    assert.equal((await postHeaders({ 'x-forwarded-for': '12.2.2.2, 14.0.0.' + i }, valid(), { remoteAddress: '192.0.2.' + i })).statusCode, 200)
+  }
+  assert.equal((await postHeaders({ 'x-forwarded-for': '12.2.2.2' })).statusCode, 429)
+
+  // Finally the socket address.
+  for (let i = 0; i < 3; i++) {
+    assert.equal((await postHeaders({}, valid(), { remoteAddress: '192.0.2.50' })).statusCode, 200)
+  }
+  assert.equal((await postHeaders({}, valid(), { remoteAddress: '192.0.2.50' })).statusCode, 429)
+  assert.equal((await postHeaders({}, valid(), { remoteAddress: '192.0.2.51' })).statusCode, 200)
+})
+
+test('global cap: 51st valid submission across different IPs in one UTC day is 429', async () => {
+  process.env.RESEND_API_KEY = 'test'
+  process.env.VERCEL_ENV = 'preview'
+  assert.equal((await post(valid({ website: 'spam' }), '203.0.113.200')).statusCode, 200)
+  assert.equal((await post({ name: 'x' }, '203.0.113.201')).statusCode, 400)
+  for (let i = 0; i < 50; i++) {
+    assert.equal((await post(valid(), '198.51.100.' + i)).statusCode, 200)
+  }
+  assert.equal(calls.length, 50)
+  const blocked = await post(valid(), '198.51.100.250')
+  assert.equal(blocked.statusCode, 429)
+  assert.equal(calls.length, 50)
+})
+
+function mockUpstash({ failGlobal = false } = {}) {
+  process.env.RESEND_API_KEY = 'test'
+  process.env.VERCEL_ENV = 'production'
+  process.env.UPSTASH_REDIS_REST_URL = 'https://upstash.example.test/'
+  process.env.UPSTASH_REDIS_REST_TOKEN = 'test-token'
+  const counters = new Map()
+  const redis = []
+  const emails = []
+  global.fetch = async (url, init) => {
+    if (url === 'https://api.resend.com/emails') {
+      emails.push(JSON.parse(init.body))
+      return { ok: true, status: 200 }
+    }
+    const commands = JSON.parse(init.body)
+    redis.push({ url, commands })
+    const key = commands[0][1]
+    if (failGlobal && key.includes('connectrx-contact-global')) {
+      return { ok: true, status: 200, json: async () => [{ result: 1 }, { error: 'ERR failed' }] }
+    }
+    const count = (counters.get(key) || 0) + 1
+    counters.set(key, count)
+    return { ok: true, status: 200, json: async () => [{ result: count }, { result: 1 }] }
+  }
+  return { redis, emails }
+}
+
+test('Upstash: INCR and PEXPIRE are sent together in one atomic transaction per counter', async () => {
+  const m = mockUpstash()
+  const before = Date.now()
+  const res = await postHeaders({ 'x-real-ip': '10.0.0.7', 'x-forwarded-for': '192.0.2.1' })
+  const after = Date.now()
+  assert.equal(res.statusCode, 200)
+  assert.equal(m.redis.length, 2)
+  for (const call of m.redis) assert.equal(call.url, 'https://upstash.example.test/multi-exec')
+
+  const ipKeys = [before, after].map(t => 'rl:connectrx-contact-10.0.0.7:' + Math.floor(t / 3600000))
+  const ipKey = m.redis[0].commands[0][1]
+  assert.ok(ipKeys.includes(ipKey))
+  assert.deepEqual(m.redis[0].commands, [['INCR', ipKey], ['PEXPIRE', ipKey, '3600000']])
+
+  const days = [before, after].map(t => 'rl:connectrx-contact-global:' + new Date(t).toISOString().slice(0, 10))
+  const gKey = m.redis[1].commands[0][1]
+  assert.ok(days.includes(gKey))
+  assert.deepEqual(m.redis[1].commands, [['INCR', gKey], ['PEXPIRE', gKey, '86400000']])
+  assert.equal(m.emails.length, 1)
+})
+
+test('Upstash global cap returns 429 after 50 submissions', async () => {
+  const m = mockUpstash()
+  for (let i = 0; i < 50; i++) {
+    assert.equal((await post(valid(), '198.51.100.' + i)).statusCode, 200)
+  }
+  assert.equal((await post(valid(), '198.51.100.200')).statusCode, 429)
+  assert.equal(m.emails.length, 50)
+})
+
+test('Upstash transaction error: production returns 503, preview falls back to memory', async () => {
+  const m = mockUpstash({ failGlobal: true })
+  assert.equal((await post(valid())).statusCode, 503)
+  assert.equal(m.emails.length, 0)
+  process.env.VERCEL_ENV = 'preview'
+  assert.equal((await post(valid())).statusCode, 200)
+  assert.equal(m.emails.length, 1)
 })

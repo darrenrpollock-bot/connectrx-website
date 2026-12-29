@@ -24,13 +24,18 @@ const DEMO_OWNER_EMAIL = 'darrenpollock@mail.grokbot.com'
 const EMAIL_RE = /^[^\s@<>"'`]+@[^\s@<>"'`]+\.[^\s@<>"'`]+$/
 const UNAVAILABLE = 'The contact form is unavailable right now. Please email hello@connectrx.com.au instead.'
 
-// ── Rate limit: 3 requests per IP per hour ──────────────────────────────────
+// ── Rate limit: 3 requests per IP per hour, 50 valid submissions per UTC day overall ──
 const memStore = new Map()
+const GLOBAL_DAILY_LIMIT = 50
+const DAY_MS = 86400000
 
 function checkMemRateLimit(identifier, max, windowMs) {
   const now = Date.now()
+  for (const [k, e] of memStore) {
+    if (now > e.resetAt) memStore.delete(k)
+  }
   const entry = memStore.get(identifier)
-  if (!entry || now > entry.resetAt) {
+  if (!entry) {
     memStore.set(identifier, { count: 1, resetAt: now + windowMs })
     return { allowed: true }
   }
@@ -48,19 +53,28 @@ function isProductionDeploy() {
   return process.env.VERCEL_ENV === 'production'
 }
 
-async function redisCommand(cfg, command) {
-  const res = await fetch(cfg.url, {
+// Upstash transaction: the counter and its expiry are written together, so a
+// failed request can never leave a counter without an expiry.
+async function redisIncrement(cfg, key, ttlMs) {
+  const res = await fetch(cfg.url + '/multi-exec', {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + cfg.token, 'Content-Type': 'application/json' },
-    body: JSON.stringify(command),
+    body: JSON.stringify([
+      ['INCR', key],
+      ['PEXPIRE', key, String(ttlMs)],
+    ]),
   })
   if (!res.ok) throw new Error('Upstash HTTP ' + res.status)
   const data = await res.json()
-  if (data && data.error) throw new Error('Upstash error')
-  return data ? data.result : undefined
+  if (!Array.isArray(data) || data.length !== 2 || data.some(item => !item || item.error)) {
+    throw new Error('Upstash error')
+  }
+  const count = data[0].result
+  if (!Number.isInteger(count) || data[1].result !== 1) throw new Error('Upstash unexpected response')
+  return count
 }
 
-async function checkRateLimit(identifier, max, windowMs) {
+async function checkRateLimit(identifier, max, windowMs, fixedKey) {
   const cfg = redisConfig()
   if (!cfg) {
     if (isProductionDeploy()) {
@@ -71,9 +85,8 @@ async function checkRateLimit(identifier, max, windowMs) {
   }
   try {
     const slot = Math.floor(Date.now() / windowMs)
-    const key = 'rl:' + identifier + ':' + slot
-    const count = Number(await redisCommand(cfg, ['INCR', key]))
-    if (count === 1) await redisCommand(cfg, ['PEXPIRE', key, String(windowMs)])
+    const key = fixedKey ? fixedKey : 'rl:' + identifier + ':' + slot
+    const count = await redisIncrement(cfg, key, windowMs)
     return { allowed: count <= max, reason: count <= max ? undefined : 'exceeded' }
   } catch (err) {
     console.error('[connectrx-contact] rate limit store error', String(err && err.message ? err.message : err))
@@ -81,6 +94,31 @@ async function checkRateLimit(identifier, max, windowMs) {
     if (isProductionDeploy()) return { allowed: false, reason: 'misconfigured' }
     return checkMemRateLimit(identifier, max, windowMs)
   }
+}
+
+function checkGlobalLimit() {
+  const day = new Date().toISOString().slice(0, 10)
+  const key = 'connectrx-contact-global:' + day
+  // Prefixed like the per-IP keys so one ACL pattern covers all of them.
+  return checkRateLimit(key, GLOBAL_DAILY_LIMIT, DAY_MS, 'rl:' + key)
+}
+
+function clientIp(req) {
+  const headers = req.headers || {}
+  for (const name of ['x-real-ip', 'x-vercel-forwarded-for', 'x-forwarded-for']) {
+    let value = headers[name]
+    if (Array.isArray(value)) value = value[0]
+    if (typeof value === 'string') {
+      const first = value.split(',')[0].trim()
+      if (first) return first
+    }
+  }
+  return (req.socket && req.socket.remoteAddress) || 'unknown'
+}
+
+function rateLimitResponse(res, rl) {
+  if (rl.reason === 'misconfigured') return res.status(503).json({ error: UNAVAILABLE })
+  return res.status(429).json({ error: 'Too many requests. Please try again later.' })
 }
 
 // ── Helpers ────────────────────────────────────────────────────────────────
@@ -172,12 +210,9 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' })
   }
 
-  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown'
+  const ip = clientIp(req)
   const rl = await checkRateLimit('connectrx-contact-' + ip, 3, 3600000)
-  if (!rl.allowed) {
-    if (rl.reason === 'misconfigured') return res.status(503).json({ error: UNAVAILABLE })
-    return res.status(429).json({ error: 'Too many requests. Please try again later.' })
-  }
+  if (!rl.allowed) return rateLimitResponse(res, rl)
 
   const body = parseBody(req)
 
@@ -205,6 +240,14 @@ module.exports = async function handler(req, res) {
     team_size: str(body.team_size).trim().slice(0, 50),
     referral: str(body.referral).trim().slice(0, 200),
     message: str(body.message).trim().slice(0, 2000),
+  }
+
+  // Only valid submissions count towards the global cap; honeypot and invalid
+  // requests send nothing, so they cannot use up the day's allowance.
+  const globalRl = await checkGlobalLimit()
+  if (!globalRl.allowed) {
+    if (globalRl.reason !== 'misconfigured') console.warn('[connectrx-contact] global daily submission limit reached')
+    return rateLimitResponse(res, globalRl)
   }
 
   try {
