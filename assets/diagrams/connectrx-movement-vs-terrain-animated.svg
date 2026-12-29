@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 468" width="1120" height="468" class="crx-anim" role="img" aria-label="ConnectRx System of Intelligence: GekoPulse (Movement) delivers Competitive Field Intelligence and GekoRx (Map) delivers Competitive Account Intelligence, sitting alongside your CRM to create A Live Map of the Market">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 468" width="1120" height="468" class="crx-anim" role="img" aria-label="ConnectRx System of Intelligence: GekoPulse (Movement) and GekoRx (Terrain) sitting alongside your CRM to create A Live Map of the Market">
   <title>ConnectRx: A Live Map of the Market</title>
-  <desc>A Live Map of the Market is powered by two focused apps sitting alongside your CRM: GekoPulse (Pillar 1, Movement) and GekoRx (Pillar 2, Map).</desc>
+  <desc>A Live Map of the Market is powered by two focused apps sitting alongside your CRM: GekoPulse (Pillar 1, Movement) and GekoRx (Pillar 2, Terrain).</desc>
   <defs>
     <clipPath id="crx-banner-clip">
       <rect x="0" y="0" width="1120" height="84" rx="12" />
@@ -23,31 +23,31 @@
         shape-rendering: geometricPrecision;
         text-rendering: geometricPrecision;
       }
-      .crx-anim .crx-display {
+      .crx-display {
         font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       }
 
-      .crx-anim .a-top-bar { transform-box: fill-box; transform-origin: center; animation: crxTopBar 16.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
-      .crx-anim .a-gp-arrow { stroke-dasharray: 42; animation: crxGpArrow 16.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
-      .crx-anim .a-gp-head { animation: crxGpHead 16.5s ease-out infinite; }
-      .crx-anim .a-gp-card { animation: crxGpCard 16.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
-      .crx-anim .a-gp-bar { transform-box: fill-box; transform-origin: left center; animation: crxGpBar 16.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
-      .crx-anim .a-gp-b1 { animation: crxGpB1 16.5s ease-out infinite; }
-      .crx-anim .a-gp-b2 { animation: crxGpB2 16.5s ease-out infinite; }
-      .crx-anim .a-gp-b3 { animation: crxGpB3 16.5s ease-out infinite; }
+      .a-top-bar { transform-box: fill-box; transform-origin: center; animation: crxTopBar 16.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+      .a-gp-arrow { stroke-dasharray: 42; animation: crxGpArrow 16.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+      .a-gp-head { animation: crxGpHead 16.5s ease-out infinite; }
+      .a-gp-card { animation: crxGpCard 16.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+      .a-gp-bar { transform-box: fill-box; transform-origin: left center; animation: crxGpBar 16.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+      .a-gp-b1 { animation: crxGpB1 16.5s ease-out infinite; }
+      .a-gp-b2 { animation: crxGpB2 16.5s ease-out infinite; }
+      .a-gp-b3 { animation: crxGpB3 16.5s ease-out infinite; }
 
-      .crx-anim .a-plus { transform-box: fill-box; transform-origin: center; animation: crxPlus 16.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
-      .crx-anim .a-rx-arrow { stroke-dasharray: 42; animation: crxRxArrow 16.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
-      .crx-anim .a-rx-head { animation: crxRxHead 16.5s ease-out infinite; }
-      .crx-anim .a-rx-card { animation: crxRxCard 16.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
-      .crx-anim .a-rx-bar { transform-box: fill-box; transform-origin: left center; animation: crxRxBar 16.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
-      .crx-anim .a-rx-b1 { animation: crxRxB1 16.5s ease-out infinite; }
-      .crx-anim .a-rx-b2 { animation: crxRxB2 16.5s ease-out infinite; }
-      .crx-anim .a-rx-b3 { animation: crxRxB3 16.5s ease-out infinite; }
+      .a-plus { transform-box: fill-box; transform-origin: center; animation: crxPlus 16.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+      .a-rx-arrow { stroke-dasharray: 42; animation: crxRxArrow 16.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+      .a-rx-head { animation: crxRxHead 16.5s ease-out infinite; }
+      .a-rx-card { animation: crxRxCard 16.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+      .a-rx-bar { transform-box: fill-box; transform-origin: left center; animation: crxRxBar 16.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+      .a-rx-b1 { animation: crxRxB1 16.5s ease-out infinite; }
+      .a-rx-b2 { animation: crxRxB2 16.5s ease-out infinite; }
+      .a-rx-b3 { animation: crxRxB3 16.5s ease-out infinite; }
 
-      .crx-anim .a-conn { animation: crxConn 16.5s ease-out infinite; }
-      .crx-anim .a-pill { animation: crxPill 16.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
-      .crx-anim .a-crm { animation: crxCrm 16.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+      .a-conn { animation: crxConn 16.5s ease-out infinite; }
+      .a-pill { animation: crxPill 16.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+      .a-crm { animation: crxCrm 16.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
 
       @keyframes crxTopBar {
         0%, 0.9% { transform: scaleX(0); opacity: 0; }
@@ -208,7 +208,7 @@
     <rect x="0.75" y="122.75" width="536.5" height="218.5" rx="11.25" fill="none" stroke="#1B4332" stroke-width="1.5" />
 
     <text x="24" y="146" font-weight="600" font-size="11.5" fill="#52B788" letter-spacing="1.2">PILLAR 1 · MOVEMENT</text>
-    <text x="24" y="169" class="crx-display" font-weight="700" font-size="20" fill="#F8FAF9">GekoPulse</text>
+    <text x="24" y="169" class="crx-display" font-weight="700" font-size="20" fill="#F8FAF9">GekoPulse<tspan font-size="55%" dy="-6.705" dx="-0.874">™</tspan></text>
     <text x="514" y="160" text-anchor="end" font-weight="500" font-size="13" fill="#D4EBDF">Fast · High-frequency</text>
 
     <text x="24" y="211" font-weight="600" font-size="14.5" fill="#1B4332">Competitive Field Intelligence</text>
@@ -235,7 +235,7 @@
     <line x1="560" y1="225" x2="560" y2="239" stroke="#1B4332" stroke-width="2.4" stroke-linecap="round" />
   </g>
 
-  <!-- 3. Pillar 2 Card: Map (GekoRx) -->
+  <!-- 3. Pillar 2 Card: Terrain (GekoRx) -->
   <g class="a-rx-card" filter="url(#crx-card-shadow)">
     <g clip-path="url(#crx-p2-clip)">
       <rect x="582" y="122" width="538" height="220" fill="#F7F7F6" />
@@ -244,8 +244,8 @@
     </g>
     <rect x="582.75" y="122.75" width="536.5" height="218.5" rx="11.25" fill="none" stroke="#AD810B" stroke-width="1.5" />
 
-    <text x="606" y="146" font-weight="600" font-size="11.5" fill="#D4B56A" letter-spacing="1.2">PILLAR 2 · MAP</text>
-    <text x="606" y="169" class="crx-display" font-weight="700" font-size="20" fill="#F7F7F6">GekoRx</text>
+    <text x="606" y="146" font-weight="600" font-size="11.5" fill="#D4B56A" letter-spacing="1.2">PILLAR 2 · TERRAIN</text>
+    <text x="606" y="169" class="crx-display" font-weight="700" font-size="20" fill="#F7F7F6">GekoRx<tspan font-size="55%" dy="-6.705" dx="-0.334">™</tspan></text>
     <text x="1096" y="160" text-anchor="end" font-weight="500" font-size="13" fill="#D8D8D4">Deeper · Structural</text>
 
     <text x="606" y="211" font-weight="600" font-size="14.5" fill="#896506">Competitive Account Intelligence</text>
