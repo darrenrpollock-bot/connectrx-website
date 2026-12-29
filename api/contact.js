@@ -15,7 +15,10 @@
  *   RESEND_API_KEY                     Resend API key
  *   CONNECTRX_FROM_EMAIL                sender on a Resend-verified domain (fallback FROM_EMAIL, default noreply@connectrx.com.au)
  *   CONNECTRX_CONTACT_NOTIFY_EMAIL      inbox for enquiries (fallback DEMO_NOTIFY_EMAIL, default hello@connectrx.com.au)
- *   UPSTASH_REDIS_REST_URL / _TOKEN    distributed rate limit (KV_REST_API_URL / KV_REST_API_TOKEN also accepted)
+  *   Distributed rate limit, using a separate ConnectRx Upstash database (either pair):
+ *     UPSTASH_REDIS_REST_URL + UPSTASH_REDIS_REST_TOKEN   used when both are set
+ *     KV_REST_API_URL + KV_REST_API_TOKEN                 otherwise (injected by Vercel Storage / Marketplace)
+ *   Pairs are never mixed, and KV_REST_API_READ_ONLY_TOKEN is never used.
  */
 
 'use strict'
@@ -44,9 +47,15 @@ function checkMemRateLimit(identifier, max, windowMs) {
 }
 
 function redisConfig() {
-  const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || ''
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || ''
-  return url && token ? { url: url.replace(/\/+$/, ''), token } : null
+  const env = process.env
+  const pairs = [
+    [env.UPSTASH_REDIS_REST_URL, env.UPSTASH_REDIS_REST_TOKEN],
+    [env.KV_REST_API_URL, env.KV_REST_API_TOKEN],
+  ]
+  for (const [url, token] of pairs) {
+    if (url && token) return { url: url.replace(/\/+$/, ''), token }
+  }
+  return null
 }
 
 function isProductionDeploy() {
@@ -78,7 +87,7 @@ async function checkRateLimit(identifier, max, windowMs, fixedKey) {
   const cfg = redisConfig()
   if (!cfg) {
     if (isProductionDeploy()) {
-      console.error('[connectrx-contact] rate limit store not configured (UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN); rejecting in production')
+      console.error('[connectrx-contact] rate limit store not configured (set UPSTASH_REDIS_REST_URL + UPSTASH_REDIS_REST_TOKEN or KV_REST_API_URL + KV_REST_API_TOKEN); rejecting in production')
       return { allowed: false, reason: 'misconfigured' }
     }
     return checkMemRateLimit(identifier, max, windowMs)

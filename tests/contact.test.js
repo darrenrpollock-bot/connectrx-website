@@ -21,6 +21,7 @@ beforeEach(() => {
   delete process.env.UPSTASH_REDIS_REST_TOKEN
   delete process.env.KV_REST_API_URL
   delete process.env.KV_REST_API_TOKEN
+  delete process.env.KV_REST_API_READ_ONLY_TOKEN
   global.fetch = async (url, init) => { calls.push([url, init]); return { ok: true, status: 200, text: async () => '', json: async () => ({}) } }
 })
 async function post(body, ip = '1.2.3.4') {
@@ -206,4 +207,75 @@ test('Upstash transaction error: production returns 503, preview falls back to m
   process.env.VERCEL_ENV = 'preview'
   assert.equal((await post(valid())).statusCode, 200)
   assert.equal(m.emails.length, 1)
+})
+
+
+function captureStoreCalls() {
+  process.env.RESEND_API_KEY = 'test'
+  process.env.VERCEL_ENV = 'production'
+  const store = []
+  const emails = []
+  global.fetch = async (url, init) => {
+    if (url === 'https://api.resend.com/emails') {
+      emails.push(1)
+      return { ok: true, status: 200 }
+    }
+    store.push({ url, auth: init.headers.Authorization })
+    return { ok: true, status: 200, json: async () => [{ result: 1 }, { result: 1 }] }
+  }
+  return { store, emails }
+}
+
+test('rate limit store uses the UPSTASH pair when both are set, in preference to KV', async () => {
+  const m = captureStoreCalls()
+  process.env.UPSTASH_REDIS_REST_URL = 'https://upstash.example.test'
+  process.env.UPSTASH_REDIS_REST_TOKEN = 'upstash-token'
+  assert.equal((await post(valid())).statusCode, 200)
+  process.env.KV_REST_API_URL = 'https://kv.example.test'
+  process.env.KV_REST_API_TOKEN = 'kv-token'
+  assert.equal((await post(valid())).statusCode, 200)
+  assert.equal(m.store.length, 4)
+  for (const c of m.store) {
+    assert.deepEqual(c, { url: 'https://upstash.example.test/multi-exec', auth: 'Bearer upstash-token' })
+  }
+})
+
+test('rate limit store uses the full KV pair, without mixing pairs', async () => {
+  const m = captureStoreCalls()
+  process.env.KV_REST_API_URL = 'https://kv.example.test/'
+  process.env.KV_REST_API_TOKEN = 'kv-token'
+  process.env.KV_REST_API_READ_ONLY_TOKEN = 'kv-read-only'
+  assert.equal((await post(valid())).statusCode, 200)
+  process.env.UPSTASH_REDIS_REST_URL = 'https://upstash.example.test'
+  assert.equal((await post(valid())).statusCode, 200)
+  delete process.env.UPSTASH_REDIS_REST_URL
+  process.env.UPSTASH_REDIS_REST_TOKEN = 'upstash-token'
+  assert.equal((await post(valid())).statusCode, 200)
+  assert.equal(m.store.length, 6)
+  for (const c of m.store) {
+    assert.deepEqual(c, { url: 'https://kv.example.test/multi-exec', auth: 'Bearer kv-token' })
+  }
+})
+
+test('production refuses gracefully when neither complete store pair is configured', async () => {
+  const m = captureStoreCalls()
+  const cases = [
+    {},
+    { KV_REST_API_URL: 'https://kv.example.test', KV_REST_API_READ_ONLY_TOKEN: 'kv-read-only' },
+    { UPSTASH_REDIS_REST_URL: 'https://upstash.example.test', KV_REST_API_TOKEN: 'kv-token' },
+    { KV_REST_API_URL: 'https://kv.example.test', UPSTASH_REDIS_REST_TOKEN: 'upstash-token' },
+    { UPSTASH_REDIS_REST_URL: 'https://upstash.example.test' },
+    { KV_REST_API_TOKEN: 'kv-token' },
+  ]
+  const names = ['UPSTASH_REDIS_REST_URL', 'UPSTASH_REDIS_REST_TOKEN', 'KV_REST_API_URL', 'KV_REST_API_TOKEN', 'KV_REST_API_READ_ONLY_TOKEN']
+  for (const c of cases) {
+    for (const n of names) delete process.env[n]
+    Object.assign(process.env, c)
+    const res = await post(valid())
+    assert.equal(res.statusCode, 503)
+    assert.match(res.body.error, /unavailable right now/)
+  }
+  assert.equal(m.store.length, 0)
+  assert.equal(m.emails.length, 0)
+  for (const n of names) delete process.env[n]
 })
