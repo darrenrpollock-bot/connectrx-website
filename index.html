@@ -341,7 +341,8 @@
       color: inherit;
       text-decoration: none;
     }
-    .diagram-frame img {
+    .diagram-frame img,
+    .diagram-frame > svg {
       width: 100%;
       height: auto;
       display: block;
@@ -716,27 +717,295 @@
         </p>
 
         <figure class="diagram-frame">
-          <a
-            href="assets/diagrams/connectrx-movement-vs-map-diagram.svg"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open full-size Movement vs Map diagram in a new tab"
-          >
-            <img
-              src="assets/diagrams/connectrx-movement-vs-map-diagram.png"
-              alt="Diagram titled A Live Map of the Market. GekoPulse covers Movement as competitive field intelligence. GekoRx covers Map as competitive account intelligence. Both sit alongside your CRM as the system of record."
-              width="1600"
-              height="1000"
-              loading="lazy"
-              decoding="async"
-            />
-          </a>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 468" width="1120" height="468" class="crx-anim" role="img" aria-label="ConnectRx System of Intelligence: GekoPulse (Movement) delivers Competitive Field Intelligence and GekoRx (Map) delivers Competitive Account Intelligence, sitting alongside your CRM to create A Live Map of the Market">
+            <title>ConnectRx: A Live Map of the Market</title>
+            <desc>A Live Map of the Market is powered by two focused apps sitting alongside your CRM: GekoPulse (Pillar 1, Movement) and GekoRx (Pillar 2, Map).</desc>
+            <defs>
+              <clipPath id="crx-banner-clip">
+                <rect x="0" y="0" width="1120" height="84" rx="12" />
+              </clipPath>
+              <clipPath id="crx-p1-clip">
+                <rect x="0" y="122" width="538" height="220" rx="12" />
+              </clipPath>
+              <clipPath id="crx-p2-clip">
+                <rect x="582" y="122" width="538" height="220" rx="12" />
+              </clipPath>
+              <filter id="crx-card-shadow" x="-2%" y="-4%" width="104%" height="112%">
+                <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0B1F17" flood-opacity="0.06" />
+              </filter>
+              <style>
+                .crx-anim {
+                  display: block;
+                  width: 100%;
+                  height: auto;
+                  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+                  shape-rendering: geometricPrecision;
+                  text-rendering: geometricPrecision;
+                }
+                .crx-anim .crx-display {
+                  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+                }
+
+                .crx-anim .a-top-bar { transform-box: fill-box; transform-origin: center; animation: crxTopBar 16.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+                .crx-anim .a-gp-arrow { stroke-dasharray: 42; animation: crxGpArrow 16.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+                .crx-anim .a-gp-head { animation: crxGpHead 16.5s ease-out infinite; }
+                .crx-anim .a-gp-card { animation: crxGpCard 16.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+                .crx-anim .a-gp-bar { transform-box: fill-box; transform-origin: left center; animation: crxGpBar 16.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+                .crx-anim .a-gp-b1 { animation: crxGpB1 16.5s ease-out infinite; }
+                .crx-anim .a-gp-b2 { animation: crxGpB2 16.5s ease-out infinite; }
+                .crx-anim .a-gp-b3 { animation: crxGpB3 16.5s ease-out infinite; }
+
+                .crx-anim .a-plus { transform-box: fill-box; transform-origin: center; animation: crxPlus 16.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+                .crx-anim .a-rx-arrow { stroke-dasharray: 42; animation: crxRxArrow 16.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+                .crx-anim .a-rx-head { animation: crxRxHead 16.5s ease-out infinite; }
+                .crx-anim .a-rx-card { animation: crxRxCard 16.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+                .crx-anim .a-rx-bar { transform-box: fill-box; transform-origin: left center; animation: crxRxBar 16.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+                .crx-anim .a-rx-b1 { animation: crxRxB1 16.5s ease-out infinite; }
+                .crx-anim .a-rx-b2 { animation: crxRxB2 16.5s ease-out infinite; }
+                .crx-anim .a-rx-b3 { animation: crxRxB3 16.5s ease-out infinite; }
+
+                .crx-anim .a-conn { animation: crxConn 16.5s ease-out infinite; }
+                .crx-anim .a-pill { animation: crxPill 16.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+                .crx-anim .a-crm { animation: crxCrm 16.5s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+
+                @keyframes crxTopBar {
+                  0%, 0.9% { transform: scaleX(0); opacity: 0; }
+                  5.5%     { transform: scaleX(1); opacity: 1; }
+                  93.3%    { transform: scaleX(1); opacity: 1; }
+                  98.2%, 100% { transform: scaleX(0); opacity: 0; }
+                }
+                @keyframes crxGpArrow {
+                  0%, 7.3% { stroke-dashoffset: 42; opacity: 0; }
+                  8.2%     { opacity: 1; }
+                  10.9%    { stroke-dashoffset: 0; opacity: 1; }
+                  93.3%    { stroke-dashoffset: 0; opacity: 1; }
+                  98.2%, 100% { stroke-dashoffset: 0; opacity: 0; }
+                }
+                @keyframes crxGpHead {
+                  0%, 9.5% { opacity: 0; }
+                  11.2%    { opacity: 1; }
+                  93.3%    { opacity: 1; }
+                  98.2%, 100% { opacity: 0; }
+                }
+                @keyframes crxGpCard {
+                  0%, 9.7% { opacity: 0; transform: translateY(10px); }
+                  13.9%    { opacity: 1; transform: translateY(0); }
+                  93.3%    { opacity: 1; transform: translateY(0); }
+                  98.2%, 100% { opacity: 0; transform: translateY(0); }
+                }
+                @keyframes crxGpBar {
+                  0%, 10.9% { transform: scaleX(0); opacity: 0; }
+                  15.2%     { transform: scaleX(1); opacity: 1; }
+                  93.3%     { transform: scaleX(1); opacity: 1; }
+                  98.2%, 100% { transform: scaleX(1); opacity: 0; }
+                }
+                @keyframes crxGpB1 {
+                  0%, 15.2% { opacity: 0; transform: translateX(8px); }
+                  18.5%     { opacity: 1; transform: translateX(0); }
+                  93.3%     { opacity: 1; transform: translateX(0); }
+                  98.2%, 100% { opacity: 0; transform: translateX(0); }
+                }
+                @keyframes crxGpB2 {
+                  0%, 20.0% { opacity: 0; transform: translateX(8px); }
+                  23.3%     { opacity: 1; transform: translateX(0); }
+                  93.3%     { opacity: 1; transform: translateX(0); }
+                  98.2%, 100% { opacity: 0; transform: translateX(0); }
+                }
+                @keyframes crxGpB3 {
+                  0%, 24.8% { opacity: 0; transform: translateX(8px); }
+                  28.2%     { opacity: 1; transform: translateX(0); }
+                  93.3%     { opacity: 1; transform: translateX(0); }
+                  98.2%, 100% { opacity: 0; transform: translateX(0); }
+                }
+
+                @keyframes crxPlus {
+                  0%, 30.3% { opacity: 0; transform: scale(0.8); }
+                  33.9%     { opacity: 1; transform: scale(1); }
+                  93.3%     { opacity: 1; transform: scale(1); }
+                  98.2%, 100% { opacity: 0; transform: scale(1); }
+                }
+                @keyframes crxRxArrow {
+                  0%, 31.5% { stroke-dashoffset: 42; opacity: 0; }
+                  32.4%     { opacity: 1; }
+                  35.2%     { stroke-dashoffset: 0; opacity: 1; }
+                  93.3%     { stroke-dashoffset: 0; opacity: 1; }
+                  98.2%, 100% { stroke-dashoffset: 0; opacity: 0; }
+                }
+                @keyframes crxRxHead {
+                  0%, 33.8% { opacity: 0; }
+                  35.5%     { opacity: 1; }
+                  93.3%     { opacity: 1; }
+                  98.2%, 100% { opacity: 0; }
+                }
+                @keyframes crxRxCard {
+                  0%, 33.9% { opacity: 0; transform: translateY(10px); }
+                  38.2%     { opacity: 1; transform: translateY(0); }
+                  93.3%     { opacity: 1; transform: translateY(0); }
+                  98.2%, 100% { opacity: 0; transform: translateY(0); }
+                }
+                @keyframes crxRxBar {
+                  0%, 35.2% { transform: scaleX(0); opacity: 0; }
+                  39.4%     { transform: scaleX(1); opacity: 1; }
+                  93.3%     { transform: scaleX(1); opacity: 1; }
+                  98.2%, 100% { transform: scaleX(1); opacity: 0; }
+                }
+                @keyframes crxRxB1 {
+                  0%, 39.4% { opacity: 0; transform: translateX(8px); }
+                  42.7%     { opacity: 1; transform: translateX(0); }
+                  93.3%     { opacity: 1; transform: translateX(0); }
+                  98.2%, 100% { opacity: 0; transform: translateX(0); }
+                }
+                @keyframes crxRxB2 {
+                  0%, 44.2% { opacity: 0; transform: translateX(8px); }
+                  47.6%     { opacity: 1; transform: translateX(0); }
+                  93.3%     { opacity: 1; transform: translateX(0); }
+                  98.2%, 100% { opacity: 0; transform: translateX(0); }
+                }
+                @keyframes crxRxB3 {
+                  0%, 49.1% { opacity: 0; transform: translateX(8px); }
+                  52.4%     { opacity: 1; transform: translateX(0); }
+                  93.3%     { opacity: 1; transform: translateX(0); }
+                  98.2%, 100% { opacity: 0; transform: translateX(0); }
+                }
+
+                @keyframes crxConn {
+                  0%, 55.8% { opacity: 0; }
+                  59.4%     { opacity: 1; }
+                  93.3%     { opacity: 1; }
+                  98.2%, 100% { opacity: 0; }
+                }
+                @keyframes crxPill {
+                  0%, 57.6% { opacity: 0; transform: translateY(-4px); }
+                  61.2%     { opacity: 1; transform: translateY(0); }
+                  93.3%     { opacity: 1; transform: translateY(0); }
+                  98.2%, 100% { opacity: 0; transform: translateY(0); }
+                }
+                @keyframes crxCrm {
+                  0%, 58.8% { opacity: 0; transform: translateY(8px); }
+                  63.6%     { opacity: 1; transform: translateY(0); }
+                  93.3%     { opacity: 1; transform: translateY(0); }
+                  98.2%, 100% { opacity: 0; transform: translateY(0); }
+                }
+
+                @media (prefers-reduced-motion: reduce) {
+                  .crx-anim * {
+                    animation: none !important;
+                    opacity: 1 !important;
+                    transform: none !important;
+                    stroke-dashoffset: 0 !important;
+                  }
+                }
+              </style>
+            </defs>
+
+            <!-- 1. Anchored Top Outcome Banner: A Live Map of the Market (always visible, cleanly clipped) -->
+            <g filter="url(#crx-card-shadow)">
+              <g clip-path="url(#crx-banner-clip)">
+                <rect x="0" y="0" width="1120" height="84" fill="#1B4332" />
+                <rect class="a-top-bar" x="0" y="0" width="1120" height="5" fill="#52B788" />
+              </g>
+              <text x="560" y="38" text-anchor="middle" class="crx-display" font-weight="700" font-size="20" fill="#F8FAF9" letter-spacing="0.8">A LIVE MAP OF THE MARKET</text>
+              <text x="560" y="63" text-anchor="middle" font-weight="400" font-size="14.5" fill="#C9E7D7">System of Intelligence  ·  Immediate visibility today + durable account strategy</text>
+            </g>
+
+            <!-- Convergence Arrows (Pillar 1 & Pillar 2 -> Top Outcome Banner) -->
+            <g>
+              <line class="a-gp-arrow" x1="269" y1="122" x2="269" y2="94" stroke="#1B4332" stroke-width="2.5" stroke-linecap="round" />
+              <polygon class="a-gp-head" points="269,85 261.5,97 276.5,97" fill="#1B4332" />
+
+              <line class="a-rx-arrow" x1="851" y1="122" x2="851" y2="94" stroke="#896506" stroke-width="2.5" stroke-linecap="round" />
+              <polygon class="a-rx-head" points="851,85 843.5,97 858.5,97" fill="#896506" />
+            </g>
+
+            <!-- 2. Pillar 1 Card: Movement (GekoPulse) -->
+            <g class="a-gp-card" filter="url(#crx-card-shadow)">
+              <g clip-path="url(#crx-p1-clip)">
+                <rect x="0" y="122" width="538" height="220" fill="#F3F7F5" />
+                <rect x="0" y="122" width="538" height="60" fill="#1B4332" />
+                <rect class="a-gp-bar" x="0" y="179" width="538" height="3" fill="#52B788" />
+              </g>
+              <rect x="0.75" y="122.75" width="536.5" height="218.5" rx="11.25" fill="none" stroke="#1B4332" stroke-width="1.5" />
+
+              <text x="24" y="146" font-weight="600" font-size="11.5" fill="#52B788" letter-spacing="1.2">PILLAR 1 · MOVEMENT</text>
+              <text x="24" y="169" class="crx-display" font-weight="700" font-size="20" fill="#F8FAF9">GekoPulse</text>
+              <text x="514" y="160" text-anchor="end" font-weight="500" font-size="13" fill="#D4EBDF">Fast · High-frequency</text>
+
+              <text x="24" y="211" font-weight="600" font-size="14.5" fill="#1B4332">Competitive Field Intelligence</text>
+              <line x1="24" y1="224" x2="514" y2="224" stroke="#D3E0D9" stroke-width="1.2" />
+
+              <g class="a-gp-b1">
+                <circle cx="31" cy="249" r="3.8" fill="#1B4332" />
+                <text x="45" y="254" font-weight="400" font-size="14.2" fill="#1E2824">Capture in seconds by voice, typing, or photo</text>
+              </g>
+              <g class="a-gp-b2">
+                <circle cx="31" cy="281" r="3.8" fill="#1B4332" />
+                <text x="45" y="286" font-weight="400" font-size="14.2" fill="#1E2824">Tagged by theme and urgency · ends Field Leakage</text>
+              </g>
+              <g class="a-gp-b3">
+                <circle cx="31" cy="313" r="3.8" fill="#1B4332" />
+                <text x="45" y="318" font-weight="400" font-size="14.2" fill="#1E2824">Immediate notifications, dashboard &amp; scheduled digest</text>
+              </g>
+            </g>
+
+            <!-- Center '+' Connector -->
+            <g class="a-plus">
+              <circle cx="560" cy="232" r="16" fill="#FFFFFF" stroke="#D4DDD8" stroke-width="1.5" />
+              <line x1="553" y1="232" x2="567" y2="232" stroke="#1B4332" stroke-width="2.4" stroke-linecap="round" />
+              <line x1="560" y1="225" x2="560" y2="239" stroke="#1B4332" stroke-width="2.4" stroke-linecap="round" />
+            </g>
+
+            <!-- 3. Pillar 2 Card: Map (GekoRx) -->
+            <g class="a-rx-card" filter="url(#crx-card-shadow)">
+              <g clip-path="url(#crx-p2-clip)">
+                <rect x="582" y="122" width="538" height="220" fill="#F7F7F6" />
+                <rect x="582" y="122" width="538" height="60" fill="#161614" />
+                <rect class="a-rx-bar" x="582" y="179" width="538" height="3" fill="#AD810B" />
+              </g>
+              <rect x="582.75" y="122.75" width="536.5" height="218.5" rx="11.25" fill="none" stroke="#AD810B" stroke-width="1.5" />
+
+              <text x="606" y="146" font-weight="600" font-size="11.5" fill="#D4B56A" letter-spacing="1.2">PILLAR 2 · MAP</text>
+              <text x="606" y="169" class="crx-display" font-weight="700" font-size="20" fill="#F7F7F6">GekoRx</text>
+              <text x="1096" y="160" text-anchor="end" font-weight="500" font-size="13" fill="#D8D8D4">Deeper · Structural</text>
+
+              <text x="606" y="211" font-weight="600" font-size="14.5" fill="#896506">Competitive Account Intelligence</text>
+              <line x1="606" y1="224" x2="1096" y2="224" stroke="#DFDDD5" stroke-width="1.2" />
+
+              <g class="a-rx-b1">
+                <circle cx="613" cy="249" r="3.8" fill="#896506" />
+                <text x="627" y="254" font-weight="400" font-size="14.2" fill="#161614">Clinician access, usage &amp; who influences whom</text>
+              </g>
+              <g class="a-rx-b2">
+                <circle cx="613" cy="281" r="3.8" fill="#896506" />
+                <text x="627" y="286" font-weight="400" font-size="14.2" fill="#161614">Competitor share &amp; why accounts stay or switch</text>
+              </g>
+              <g class="a-rx-b3">
+                <circle cx="613" cy="313" r="3.8" fill="#896506" />
+                <text x="627" y="318" font-weight="400" font-size="14.2" fill="#161614">Permanent institutional asset · ends The Turnover Tax</text>
+              </g>
+            </g>
+
+            <!-- 4. Dashed Connectors, Pill & Base Layer: Your CRM -->
+            <g class="a-conn">
+              <line x1="269" y1="342" x2="269" y2="382" stroke="#9EB0A7" stroke-width="1.6" stroke-dasharray="5,4" />
+              <line x1="851" y1="342" x2="851" y2="382" stroke="#9EB0A7" stroke-width="1.6" stroke-dasharray="5,4" />
+            </g>
+            <g class="a-pill">
+              <rect x="438" y="349" width="244" height="24" rx="12" fill="#FFFFFF" stroke="#D4DDD8" stroke-width="1.2" />
+              <text x="560" y="365" text-anchor="middle" font-weight="600" font-size="11" fill="#4D5C56" letter-spacing="0.9">SITS ALONGSIDE YOUR CRM</text>
+            </g>
+            <g class="a-crm">
+              <rect x="0.75" y="382.75" width="1118.5" height="84.5" rx="11.25" fill="#EDF2EF" stroke="#BFCBC5" stroke-width="1.5" />
+              <text x="26" y="416" class="crx-display" font-weight="700" font-size="17.5" fill="#1E2824">YOUR CRM</text>
+              <text x="128" y="416" font-weight="500" font-size="14.5" fill="#4D5C56">·  System of Record (Salesforce, HubSpot, etc.)</text>
+              <text x="26" y="445" font-weight="400" font-size="14" fill="#4D5C56">Tracks transactions, call logs, org charts, and forward pipeline · kept intact, never replaced.</text>
+            </g>
+          </svg>
           <figcaption>
             <a
-              href="assets/diagrams/connectrx-movement-vs-map-diagram.svg"
+              href="assets/diagrams/connectrx-movement-vs-map-animated.svg"
               target="_blank"
               rel="noopener noreferrer"
-            >Tap to view full-size diagram</a>
+            >Open full-size diagram</a>
           </figcaption>
         </figure>
 
