@@ -88,16 +88,23 @@
 <p>"Personal information" means information or an opinion about an identified person, or a person who is reasonably identifiable.</p>
 <h2>2. The personal information we collect</h2>
 <h3>2.1 When you contact us through our website</h3>
-<p>Our enquiry form asks for:</p>
+<p>The contact form on connectrx.com.au requires:</p>
 <ul>
-<li>your full name;</li>
-<li>the company you work for;</li>
-<li>your email address;</li>
-<li>your phone number (optional);</li>
-<li>what you are interested in <strong>[TO CONFIRM final options]</strong>; and</li>
-<li>anything you choose to write in the message box.</li>
+<li><strong>Full name</strong>;</li>
+<li><strong>Work email</strong>; and</li>
+<li><strong>Company</strong>.</li>
 </ul>
-<p>The form also has a hidden spam-check field, which doesn't collect anything about you.</p>
+<p>You can also choose to provide:</p>
+<ul>
+<li><strong>Your role</strong>;</li>
+<li><strong>Field team size</strong>;</li>
+<li><strong>How did you hear about us?</strong> and</li>
+<li><strong>Anything else? (optional)</strong>, a message.</li>
+</ul>
+<p>The form also has a hidden spam-check field. If that field is filled in, the enquiry is not sent.</p>
+<p>We use these details to reply to your enquiry and arrange a walkthrough.</p>
+<p>Your enquiry is sent by email through Resend, our email delivery provider, to hello@connectrx.com.au, with a copy to darrenpollock@mail.grokbot.com. The connectrx.com.au website does not store enquiries in a database.</p>
+<p>The form also uses your IP address briefly to limit repeat submissions. We allow 3 submissions per IP address in each one-hour period. Upstash, our rate-limiting provider, stores your IP address as it is (it is not hashed), together with a counter. This record expires 1 hour after your latest submission attempt in that one-hour period. A separate daily counter limits total submissions across the site; it stores no IP address.</p>
 <p>When you visit our websites, our hosting provider automatically records technical details, such as your IP address, browser type and the pages you request, so the site can work and stay secure.</p>
 <p>We do not use advertising cookies, tracking pixels or analytics tools on our websites. <strong>[TO CONFIRM before publishing, see open question 9.]</strong></p>
 <p>The connectrx.com.au website sets no cookies and uses no analytics or tracking. Fonts are hosted on the site.</p>
@@ -163,8 +170,10 @@
     <li>website and app hosting (Vercel);</li>
     <li>database, sign-in and file storage (Supabase);</li>
     <li>AI and transcription providers <strong>[TO CONFIRM, see section 4]</strong>;</li>
+    <li>email delivery for connectrx.com.au contact form enquiries (Resend), which are sent to hello@connectrx.com.au with a copy to darrenpollock@mail.grokbot.com;</li>
     <li>email delivery for digests and account messages <strong>[TO CONFIRM: Resend]</strong>;</li>
-    <li>security, rate limiting and error monitoring <strong>[TO CONFIRM: Upstash, Sentry]</strong>; and</li>
+    <li>rate limiting for the connectrx.com.au contact form (Upstash);</li>
+    <li>security, other rate limiting and error monitoring <strong>[TO CONFIRM: Upstash, Sentry]</strong>; and</li>
     <li>payments <strong>[TO CONFIRM: Stripe, if paid accounts are live]</strong>;</li>
   </ul>
 </li>
@@ -189,9 +198,10 @@
 <p>Some of our service providers are based outside Australia or may process information outside Australia. Based on what we know today:</p>
 <ul>
 <li><strong>AI and transcription providers</strong>: likely the <strong>United States</strong> <strong>[TO CONFIRM]</strong>;</li>
-<li><strong>email delivery</strong>: the <strong>United States</strong> for account data <strong>[TO CONFIRM sending region]</strong>;</li>
-<li><strong>website and app hosting (Vercel)</strong>: a global network. App functions are set to run in Sydney, but some data (such as logs) may be handled in other countries, including the <strong>United States</strong> <strong>[TO CONFIRM]</strong>; and</li>
-<li><strong>error monitoring, rate limiting and payments</strong>: <strong>[TO CONFIRM locations]</strong>.</li>
+<li><strong>email delivery</strong>: the <strong>United States</strong> for account data <strong>[TO CONFIRM sending region]</strong>; Resend (connectrx.com.au contact form enquiries): <strong>[TO CONFIRM regions]</strong>;</li>
+<li><strong>website and app hosting (Vercel)</strong>: a global network. App functions are set to run in Sydney, but some data (such as logs) may be handled in other countries, including the <strong>United States</strong> <strong>[TO CONFIRM]</strong>;</li>
+<li><strong>Upstash (rate limiting for the connectrx.com.au contact form)</strong>: primary region <strong>Sydney, Australia</strong>, with a read replica in <strong>Singapore</strong>; and</li>
+<li><strong>error monitoring, other rate limiting and payments</strong>: <strong>[TO CONFIRM locations]</strong>.</li>
 </ul>
 <p><strong>[TO CONFIRM: New Zealand, if NZ customers' data is in scope, see open question 4.]</strong></p>
 <p>Before we disclose personal information overseas, we take reasonable steps to make sure the recipient handles it in a way that is consistent with the APPs. <strong>[TO CONFIRM what contractual protections are actually in place before publishing.]</strong></p>
@@ -200,6 +210,7 @@
 <p>We keep personal information only as long as we need it for the purposes in this policy, or as long as the law requires. Then we delete it or make it de-identified.</p>
 <ul>
 <li><strong>Website enquiries:</strong> [TO CONFIRM retention period].</li>
+<li><strong>IP address records used to limit connectrx.com.au contact form submissions:</strong> expire 1 hour after the latest submission attempt in the same one-hour period. The separate daily counter contains no IP address and expires 24 hours after it was last updated.</li>
 <li><strong>Voice recordings:</strong> deleted after transcription <strong>[TO CONFIRM: internal notes say a daily job removes any audio older than 24 hours]</strong>.</li>
 <li><strong>Field intelligence entries, transcripts, photos and tags:</strong> while the customer organisation's account is active, then [TO CONFIRM period] after it ends.</li>
 <li><strong>Account details:</strong> while the account is active, then [TO CONFIRM period].</li>
